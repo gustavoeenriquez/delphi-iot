@@ -1,0 +1,250 @@
+﻿object FormMain: TFormMain
+  Left = 0
+  Top = 0
+  Caption = 'MQTT Demo'
+  ClientWidth = 480
+  ClientHeight = 800
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [dkPhone]
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  object tbMain: TToolBar
+    Align = Top
+    Size.Width = 480.000000000000000000
+    Size.Height = 56.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Align = Client
+      StyledSettings = [Family, FontColor, FontColorForStates]
+      Text = 'MQTT Demo'
+      TextSettings.Font.Style = [Bold]
+      TextSettings.Font.Size = 20.000000000000000000
+      TextSettings.HorzAlign = Center
+    end
+  end
+  object scbMain: TVertScrollBox
+    Align = Client
+    Position.X = 0.000000000000000000
+    Position.Y = 56.000000000000000000
+    Size.Width = 480.000000000000000000
+    Size.Height = 744.000000000000000000
+    TabOrder = 1
+    object layoutContent: TLayout
+      Align = Top
+      Size.Width = 480.000000000000000000
+      Size.Height = 1000.000000000000000000
+      object lblConn: TLabel
+        Align = Top
+        Margins.Left = 8.000000000000000000
+        Margins.Top = 10.000000000000000000
+        Margins.Right = 8.000000000000000000
+        Margins.Bottom = 6.000000000000000000
+        Size.Width = 464.000000000000000000
+        Size.Height = 26.000000000000000000
+        StyledSettings = [Family, FontColor, FontColorForStates]
+        Text = 'CONEXION'
+        TextSettings.Font.Style = [Bold]
+        TextSettings.Font.Size = 14.000000000000000000
+      end
+      object edtHost: TEdit
+        Align = Top
+        Margins.Left = 8.000000000000000000
+        Margins.Right = 8.000000000000000000
+        Margins.Bottom = 6.000000000000000000
+        Size.Width = 464.000000000000000000
+        Size.Height = 44.000000000000000000
+        TabOrder = 0
+        Text = '192.168.1.1'
+        TextPrompt = 'Host del broker'
+      end
+      object edtPort: TEdit
+        Align = Top
+        Margins.Left = 8.000000000000000000
+        Margins.Right = 8.000000000000000000
+        Margins.Bottom = 6.000000000000000000
+        Size.Width = 464.000000000000000000
+        Size.Height = 44.000000000000000000
+        TabOrder = 1
+        Text = '1883'
+        TextPrompt = 'Puerto'
+      end
+      object edtClientID: TEdit
+        Align = Top
+        Margins.Left = 8.000000000000000000
+        Margins.Right = 8.000000000000000000
+        Margins.Bottom = 8.000000000000000000
+        Size.Width = 464.000000000000000000
+        Size.Height = 44.000000000000000000
+        TabOrder = 2
+        TextPrompt = 'Client ID (auto si vacio)'
+      end
+      object layoutBtns: TLayout
+        Align = Top
+        Margins.Left = 8.000000000000000000
+        Margins.Right = 8.000000000000000000
+        Margins.Bottom = 12.000000000000000000
+        Size.Width = 464.000000000000000000
+        Size.Height = 48.000000000000000000
+        object btnConnect: TButton
+          Align = Left
+          Margins.Right = 4.000000000000000000
+          Size.Width = 228.000000000000000000
+          Size.Height = 48.000000000000000000
+          TabOrder = 0
+          Text = 'Conectar'
+          OnClick = btnConnectClick
+        end
+        object btnDisconnect: TButton
+          Align = Client
+          Enabled = False
+          Size.Width = 228.000000000000000000
+          Size.Height = 48.000000000000000000
+          TabOrder = 1
+          Text = 'Desconectar'
+          OnClick = btnDisconnectClick
+        end
+      end
+      object lblSub: TLabel
+        Align = Top
+        Margins.Left = 8.000000000000000000
+        Margins.Top = 4.000000000000000000
+        Margins.Right = 8.000000000000000000
+        Margins.Bottom = 6.000000000000000000
+        Size.Width = 464.000000000000000000
+        Size.Height = 26.000000000000000000
+        StyledSettings = [Family, FontColor, FontColorForStates]
+        Text = 'SUSCRIBIR'
+        TextSettings.Font.Style = [Bold]
+        TextSettings.Font.Size = 14.000000000000000000
+      end
+      object edtSubTopic: TEdit
+        Align = Top
+        Margins.Left = 8.000000000000000000
+        Margins.Right = 8.000000000000000000
+        Margins.Bottom = 6.000000000000000000
+        Size.Width = 464.000000000000000000
+        Size.Height = 44.000000000000000000
+        TabOrder = 3
+        Text = '#'
+        TextPrompt = 'Topic (ej: test/#)'
+      end
+      object btnSubscribe: TButton
+        Align = Top
+        Enabled = False
+        Margins.Left = 8.000000000000000000
+        Margins.Right = 8.000000000000000000
+        Margins.Bottom = 12.000000000000000000
+        Size.Width = 464.000000000000000000
+        Size.Height = 48.000000000000000000
+        TabOrder = 4
+        Text = 'Suscribir'
+        OnClick = btnSubscribeClick
+      end
+      object lblPub: TLabel
+        Align = Top
+        Margins.Left = 8.000000000000000000
+        Margins.Top = 4.000000000000000000
+        Margins.Right = 8.000000000000000000
+        Margins.Bottom = 6.000000000000000000
+        Size.Width = 464.000000000000000000
+        Size.Height = 26.000000000000000000
+        StyledSettings = [Family, FontColor, FontColorForStates]
+        Text = 'PUBLICAR'
+        TextSettings.Font.Style = [Bold]
+        TextSettings.Font.Size = 14.000000000000000000
+      end
+      object edtPubTopic: TEdit
+        Align = Top
+        Margins.Left = 8.000000000000000000
+        Margins.Right = 8.000000000000000000
+        Margins.Bottom = 6.000000000000000000
+        Size.Width = 464.000000000000000000
+        Size.Height = 44.000000000000000000
+        TabOrder = 5
+        Text = 'test/android'
+        TextPrompt = 'Topic a publicar'
+      end
+      object edtMessage: TEdit
+        Align = Top
+        Margins.Left = 8.000000000000000000
+        Margins.Right = 8.000000000000000000
+        Margins.Bottom = 6.000000000000000000
+        Size.Width = 464.000000000000000000
+        Size.Height = 44.000000000000000000
+        TabOrder = 6
+        Text = 'Hola desde Android!'
+        TextPrompt = 'Mensaje'
+      end
+      object layoutQoS: TLayout
+        Align = Top
+        Margins.Left = 8.000000000000000000
+        Margins.Right = 8.000000000000000000
+        Margins.Bottom = 6.000000000000000000
+        Size.Width = 464.000000000000000000
+        Size.Height = 48.000000000000000000
+        object lblQoS: TLabel
+          Align = Left
+          Size.Width = 44.000000000000000000
+          Size.Height = 48.000000000000000000
+          Text = 'QoS:'
+          TextSettings.VertAlign = Center
+        end
+        object cboQoS: TComboBox
+          Align = Left
+          Margins.Right = 8.000000000000000000
+          Size.Width = 130.000000000000000000
+          Size.Height = 48.000000000000000000
+          TabOrder = 0
+          Items.Strings = (
+            'QoS 0'
+            'QoS 1'
+            'QoS 2')
+          ItemIndex = 0
+        end
+        object chkRetain: TCheckBox
+          Align = Client
+          Size.Height = 48.000000000000000000
+          TabOrder = 1
+          Text = 'Retain'
+        end
+      end
+      object btnPublish: TButton
+        Align = Top
+        Enabled = False
+        Margins.Left = 8.000000000000000000
+        Margins.Right = 8.000000000000000000
+        Margins.Bottom = 12.000000000000000000
+        Size.Width = 464.000000000000000000
+        Size.Height = 48.000000000000000000
+        TabOrder = 7
+        Text = 'Publicar'
+        OnClick = btnPublishClick
+      end
+      object lblLog: TLabel
+        Align = Top
+        Margins.Left = 8.000000000000000000
+        Margins.Top = 4.000000000000000000
+        Margins.Right = 8.000000000000000000
+        Margins.Bottom = 6.000000000000000000
+        Size.Width = 464.000000000000000000
+        Size.Height = 26.000000000000000000
+        StyledSettings = [Family, FontColor, FontColorForStates]
+        Text = 'LOG'
+        TextSettings.Font.Style = [Bold]
+        TextSettings.Font.Size = 14.000000000000000000
+      end
+      object memoLog: TMemo
+        Align = Top
+        Margins.Left = 8.000000000000000000
+        Margins.Right = 8.000000000000000000
+        Margins.Bottom = 8.000000000000000000
+        Size.Width = 464.000000000000000000
+        Size.Height = 300.000000000000000000
+        ReadOnly = True
+        TabOrder = 8
+      end
+    end
+  end
+end

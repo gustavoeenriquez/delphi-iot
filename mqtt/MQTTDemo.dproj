@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <ProjectGuid>{B4C7A1D2-E8F3-4901-BCDE-F12345678901}</ProjectGuid>
+    <ProjectVersion>20.3</ProjectVersion>
+    <FrameworkType>VCL</FrameworkType>
+    <MainSource>MQTTDemo.dpr</MainSource>
+    <Base>True</Base>
+    <Config Condition="'$(Config)'==''">Release</Config>
+    <Platform Condition="'$(Platform)'==''">Win64</Platform>
+    <TargetedPlatforms>1</TargetedPlatforms>
+    <AppType>Application</AppType>
+  </PropertyGroup>
+
+  <!-- Base settings (inherited by all configs) -->
+  <PropertyGroup Condition="'$(Config)'=='Base' or '$(Base)'!=''">
+    <Base>true</Base>
+    <DCC_E>false</DCC_E>
+    <DCC_F>false</DCC_F>
+    <DCC_K>false</DCC_K>
+    <DCC_N>false</DCC_N>
+    <DCC_S>false</DCC_S>
+    <DCC_DynamicRTL>false</DCC_DynamicRTL>
+    <DCC_LocalDebugSymbols>false</DCC_LocalDebugSymbols>
+    <Manifest_File>None</Manifest_File>
+    <DCC_Namespace>Vcl;Vcl.Imaging;Vcl.Touch;Vcl.Samples;Vcl.Shell;System;Xml;Data;Datasnap;Web;Soap;$(DCC_Namespace)</DCC_Namespace>
+    <DCC_UnitSearchPath>.;$(BDS)\lib\$(Platform)\$(Config);$(BDSLIB)\$(Platform)\release;$(DCC_UnitSearchPath)</DCC_UnitSearchPath>
+    <DCC_OutputDir>.\$(Platform)\$(Config)</DCC_OutputDir>
+    <DCC_DcuOutput>.\$(Platform)\$(Config)</DCC_DcuOutput>
+    <DCC_Warnings>true</DCC_Warnings>
+    <DCC_Hints>true</DCC_Hints>
+    <VerInfo_MajorVer>1</VerInfo_MajorVer>
+    <VerInfo_MinorVer>0</VerInfo_MinorVer>
+    <VerInfo_Release>0</VerInfo_Release>
+    <VerInfo_Build>0</VerInfo_Build>
+    <VerInfo_Keys>CompanyName=;FileDescription=MQTT Demo;FileVersion=1.0.0.0;InternalName=;LegalCopyright=;LegalTrademarks=;OriginalFilename=MQTTDemo.exe;ProductName=MQTT Demo;ProductVersion=1.0.0.0;Comments=</VerInfo_Keys>
+  </PropertyGroup>
+
+  <!-- Debug -->
+  <PropertyGroup Condition="'$(Config)'=='Debug' or '$(Cfg_1)'!=''">
+    <Cfg_1>true</Cfg_1>
+    <CfgParent>Base</CfgParent>
+    <DCC_LocalDebugSymbols>true</DCC_LocalDebugSymbols>
+    <DCC_Symbol_Definitions>DEBUG;$(DCC_Symbol_Definitions)</DCC_Symbol_Definitions>
+    <DCC_Optimize>false</DCC_Optimize>
+    <DCC_GenerateStackFrames>true</DCC_GenerateStackFrames>
+    <DCC_DebugInformation>2</DCC_DebugInformation>
+  </PropertyGroup>
+
+  <!-- Release -->
+  <PropertyGroup Condition="'$(Config)'=='Release' or '$(Cfg_2)'!=''">
+    <Cfg_2>true</Cfg_2>
+    <CfgParent>Base</CfgParent>
+    <DCC_Optimize>true</DCC_Optimize>
+    <DCC_DebugInformation>0</DCC_DebugInformation>
+    <DCC_LocalDebugSymbols>false</DCC_LocalDebugSymbols>
+  </PropertyGroup>
+
+  <!-- Source files -->
+  <ItemGroup>
+    <DelphiCompile Include="MQTTDemo.dpr">
+      <MainSource>MainSource</MainSource>
+    </DelphiCompile>
+    <DCCReference Include="FMain.pas">
+      <Form>FrmMain</Form>
+    </DCCReference>
+    <DCCReference Include="MQTT.Types.pas"/>
+    <DCCReference Include="MQTT.Packets.pas"/>
+    <DCCReference Include="MQTT.TopicTree.pas"/>
+    <DCCReference Include="MQTT.SessionStore.pas"/>
+    <DCCReference Include="MQTT.Broker.pas"/>
+    <DCCReference Include="MQTT.Client.pas"/>
+    <DCCReference Include="MQTT.TLS.pas"/>
+    <BuildConfiguration Include="Release">
+      <Key>Cfg_2</Key>
+    </BuildConfiguration>
+    <BuildConfiguration Include="Base">
+      <Key>Base</Key>
+    </BuildConfiguration>
+    <BuildConfiguration Include="Debug">
+      <Key>Cfg_1</Key>
+    </BuildConfiguration>
+  </ItemGroup>
+
+  <ProjectExtensions>
+    <Borland.Personality>Delphi.Personality.12</Borland.Personality>
+    <Borland.ProjectType>Application</Borland.ProjectType>
+    <BorlandProject>
+      <BorlandProject xmlns="">
+        <Delphi.Personality>
+          <Source>
+            <Source Name="MainSource">MQTTDemo.dpr</Source>
+          </Source>
+        </Delphi.Personality>
+      </BorlandProject>
+    </BorlandProject>
+    <ProjectFileVersion>12</ProjectFileVersion>
+  </ProjectExtensions>
+
+  <Import Project="$(BDS)\Bin\CodeGear.Delphi.Targets"
+          Condition="Exists('$(BDS)\Bin\CodeGear.Delphi.Targets')"/>
+</Project>

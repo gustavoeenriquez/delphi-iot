@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+  package="%package%"
+  android:versionCode="%versionCode%"
+  android:versionName="%versionName%">
+
+  <uses-sdk android:minSdkVersion="%minSdkVersion%"
+            android:targetSdkVersion="%targetSdkVersion%" />
+
+  <!-- MQTT requires TCP access to broker -->
+  <uses-permission android:name="android.permission.INTERNET" />
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+  <application
+    android:persistent="%persistent%"
+    android:restoreAnyVersion="true"
+    android:label="%label%"
+    android:debuggable="%debuggable%"
+    android:icon="%icon%"
+    android:extractNativeLibs="true"
+    android:hardwareAccelerated="%hardwareAccelerated%">
+
+    <activity android:name="com.embarcadero.firemonkey.FMXNativeActivity"
+      android:label="%label%"
+      android:configChanges="orientation|keyboardHidden|keyboard|navigation|screenSize|screenLayout|uiMode|locale"
+      android:screenOrientation="%screenOrientation%"
+      android:launchMode="singleTask"
+      android:exported="true">
+      <meta-data android:name="android.app.lib_name"
+        android:value="%libNameValue%" />
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+    </activity>
+
+  </application>
+</manifest>

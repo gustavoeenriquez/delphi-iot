@@ -1,0 +1,64 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <ProjectGuid>{A1B2C3D4-E5F6-7890-ABCD-EF1234567891}</ProjectGuid>
+    <ProjectVersion>19.4</ProjectVersion>
+    <FrameworkType>None</FrameworkType>
+    <MainSource>AMQPDemo.dpr</MainSource>
+    <Base>True</Base>
+    <Config Condition="'$(Config)'==''">Release</Config>
+    <Platform Condition="'$(Platform)'==''">Win64</Platform>
+    <TargetedPlatforms>1</TargetedPlatforms>
+    <AppType>Console</AppType>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Config)'=='Base' or '$(Base)'==''">
+    <Base>True</Base>
+  </PropertyGroup>
+  <PropertyGroup Condition="('$(Platform)'=='Win64' and '$(Base)'=='True') or '$(Base_Win64)'=='True'">
+    <Base_Win64>True</Base_Win64>
+    <CfgParent>Base</CfgParent>
+    <DCC_UsePackages>false</DCC_UsePackages>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Config)'=='Release' or '$(Cfg_1)'==''">
+    <Cfg_1>True</Cfg_1>
+    <CfgParent>Base</CfgParent>
+  </PropertyGroup>
+  <PropertyGroup Condition="('$(Platform)'=='Win64' and '$(Cfg_1)'=='True') or '$(Cfg_1_Win64)'=='True'">
+    <Cfg_1_Win64>True</Cfg_1_Win64>
+    <CfgParent>Cfg_1</CfgParent>
+    <DCC_ExeOutput>.\Win64\Release</DCC_ExeOutput>
+    <DCC_Optimize>true</DCC_Optimize>
+    <DCC_DebugInformation>0</DCC_DebugInformation>
+    <DCC_Define>RELEASE</DCC_Define>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Config)'=='Debug' or '$(Cfg_2)'==''">
+    <Cfg_2>True</Cfg_2>
+    <CfgParent>Base</CfgParent>
+  </PropertyGroup>
+  <PropertyGroup Condition="('$(Platform)'=='Win64' and '$(Cfg_2)'=='True') or '$(Cfg_2_Win64)'=='True'">
+    <Cfg_2_Win64>True</Cfg_2_Win64>
+    <CfgParent>Cfg_2</CfgParent>
+    <DCC_ExeOutput>.\Win64\Debug</DCC_ExeOutput>
+    <DCC_DebugInformation>2</DCC_DebugInformation>
+    <DCC_Define>DEBUG</DCC_Define>
+    <DCC_Optimize>false</DCC_Optimize>
+  </PropertyGroup>
+  <ItemGroup>
+    <MainSource Include="AMQPDemo.dpr">
+      <Form>AMQPDemo</Form>
+      <SubType>Console</SubType>
+    </MainSource>
+  </ItemGroup>
+  <ItemGroup>
+    <DelphiCompile Include="AMQPDemo.dpr">
+      <MainSource>MainSource</MainSource>
+    </DelphiCompile>
+    <DCCReference Include="AMQP.Types.pas"/>
+    <DCCReference Include="AMQP.Frames.pas"/>
+    <DCCReference Include="AMQP.Client.pas"/>
+  </ItemGroup>
+  <ProjectExtensions>
+    <Borland.Personality>Delphi.Personality.12</Borland.Personality>
+    <Borland.ProjectType>Application</Borland.ProjectType>
+  </ProjectExtensions>
+  <Import Project="$(BDS)\Bin\CodeGear.Delphi.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Delphi.Targets')"/>
+</Project>
