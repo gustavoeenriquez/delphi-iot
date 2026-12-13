@@ -25,14 +25,15 @@ package MQTTComponents;
 {$IMAGEBASE $400000}
 {$DEFINE DEBUG}
 {$ENDIF IMPLICITBUILDING}
-{$DESCRIPTION 'MQTT Client & Broker Components'}
+{$DESCRIPTION 'MQTT 3.1.1 client and broker - runtime'}
 {$LIBSUFFIX AUTO}
 {$RUNONLY}
 {$IMPLICITBUILD ON}
 
 requires
   rtl,
-  inet;
+  IndySystem,
+  IndyCore;
 
 contains
   MQTT.Types in 'MQTT.Types.pas',
@@ -41,7 +42,6 @@ contains
   MQTT.SessionStore in 'MQTT.SessionStore.pas',
   MQTT.Client in 'MQTT.Client.pas',
   MQTT.Broker in 'MQTT.Broker.pas',
-  MQTT.Components in 'MQTT.Components.pas',
-  MQTT.Register in 'MQTT.Register.pas';
+  MQTT.Components in 'MQTT.Components.pas';
 
 end.

@@ -1,0 +1,16 @@
+﻿package MQTTComponentsDsg;
+
+{$R *.res}
+{$DESCRIPTION 'MQTT 3.1.1 client and broker - design time'}
+{$LIBSUFFIX AUTO}
+{$DESIGNONLY}
+{$IMPLICITBUILD ON}
+
+requires
+  rtl,
+  MQTTComponents;
+
+contains
+  MQTT.Register in 'MQTT.Register.pas';
+
+end.

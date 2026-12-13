@@ -42,6 +42,9 @@ and ships with a console test suite that passes with no external infrastructure.
 
 Full MQTT 3.1.1 broker and client, including a VCL/FMX component package.
 
+MIT license, runtime + design-time packages for Delphi 11, 12 and 13, and an in-process test:
+see [mqtt/README.md](mqtt/README.md).
+
 **Files**
 
 | File | Description |
